@@ -2,7 +2,7 @@
 El documento finalizado no debería contener ninguno de los párrafos de ayuda.
 
 # Especificación de requisitos de software
-**Proyecto: NOMBRE+DEL+PROYECTO**
+**Sistema de registro QualiDiab-Gest - CENEXA**
 
 # 1. Introducción
 > En este documento se encuentra la especificación de los requerimientos completos de la aplicación QualiDiab-Gest, la cual será utilizada por el CENEXA (Centro de Endocrinología Experimental y Aplicada) para realizar el seguimiento de mujeres embarazadas que presenten diabetes gestacional. Dejando en claro las características que debe tener el sistema y las restricciones que debe satisfacer para que sea aceptado por el cliente, describiendo las mismas de tal manera que el cliente pueda entender con la finalidad de que la comunicación entre el equipo de desarrollo y el cliente sea clara y constante.
