@@ -91,34 +91,81 @@ Finalmente en la tercera sección, se localizan los requerimientos específicos 
 >El sistema QualiDiab-Gest será un producto diseñado para trabajar en entornos web, lo que permitirá su utilización de forma descentralizada, no tendrá interacción con otros sistemas, por lo que operará de manera independiente.
 
 ## 2.2. Funcionalidad del producto
-> Esta sección describe las funcionalidades en general del producto de software a desarrollar
+> El sistema QualiDiab-Gest permitirá realizar las siguientes funciones:
+Administración de Usuarios.
+Administración de Unidades de Carga.
+Administración de Pacientes.
+Exportación de Información.
+
 
 ## 2.3. Características de los usuarios
-> Esta sección especifica los perfiles, formación y actividades de los usuarios que utilizarán la aplicación
+> El sistema QualiDiab-Gest tendrá tres (3) tipos de usuarios que definen su nivel de operación y visualización:
+Administrador:
+	Será único en el sistema y sus posibilidades incluyen:
+Visualización, alta, borrado y modificación de unidades de carga.
+Visualización, alta y modificación de coordinadores.
+Visualización y exportación irrestricta de la información contenida en la totalidad del sistema - excepto la confidencial que será aclarada oportunamente en el presente documento. (ver 3.2. Requisitos No Funcionales) -.
+Coordinador:
+Estará asociado a una unidad de carga por parte del administrador y sus posibilidades incluyen:
+Visualización, alta, deshabilitación y modificación de data-etries.
+Visualización y exportación de toda la información disponible en su unidad asociada. (Sujeto también a la restricción mencionada sobre confidencialidad).
+Data-entry:
+Estará a cargo del ingreso de información operativa al sistema mediante la asociación a la misma por parte del coordinador, sus posibilidades incluyen:
+Alta, baja y modificación de información de pacientes.
+Alta, baja y modificación de información de fichas de pacientes.
+Visualización de las fichas correspondientes a su unidad de carga asignada por el coordinador.
+Ningún usuario requiere formación profesional en el área de sistemas pero sería prudente capacitarlos sobre el uso de la herramienta a desarrollar.
+Puede pretenderse que el administrador tenga determinada experticia en la operación de un sistema informático.
 
 ## 2.4. Restricciones
-> Esta sección contiene cualquier restricción o aclaración técnica o relacionada con el proceso de desarrollo que valga la pena aclarar (interacción con otro sistema, tecnología específica a utilizar, etc)
+> Serán protegidos los datos personales de los pacientes que formen parte del estudio, la herramienta a desarrollar QualiDiab-Gest no permitirá exportarlos.
+El sistema QualiDiab-Gest no permitirá el borrado de usuarios.
+
 
 ## 2.5. Suposiciones y dependencias
-> Esta sección contiene cualquier suposición que sea necesario asumir para asegurar que el desarrollo y la puesta en producción no tenga problemas. Por ejemplo se pueden mencionar los requisitos que debe tener el hardware donde se ejecutará el sistema y el hecho de que la infraestructura de hardware deberá estar disponible al momento de la instalación
+> Las unidades de carga serán lugares físicos con al menos un ordenador que cuente con acceso a internet.
+La instalación se realizará sobre un sistema de cómputo que oficie de servidor y sus prestaciones serán acordadas con el cliente.
+Los usuarios finales tendrán conocimiento básico sobre el uso de un ordenador.
+El equipo anfitrión o host deberá contar con las siguientes herramientas:
+PHP 5.3
+Mysql
+Apache
+La política de backup será acordada con el cliente.
+El sistema desarrollado no supondrá exigencias excesivas al hardware y software del sistema anfitrión donde se instale.
+Nota: en general el sistema anfitrión es provisto por un tercero y de él dependen las políticas de backup a menos que el cliente decida otra cosa.
+
 
 ## 2.6. Evolución previsible del sistema
-> Esta sección contiene información sobre futuras mejoras que quedan por fuera del proyecto actual pero que pueden ser integradas mas adelante
+> Eventualmente el sistema requerirá labores de mantenimiento si fuere necesario para adaptarlo a las restricciones emergentes de las empresas proveedoras de los servicios básicos que el sistema a desarrollar requiere p/e modificaciones en el sistema operativo, modificaciones en servicio de internet, modificaciones en las polìticas de acceso, actualizaciones en general, modificaciones legales que afecten los requisitos del sistema o su operación.
 
 # 3. Requisitos específicos
 
 ## 3.1. Requisitos funcionales
-> Esta sección contiene el listado de los requisitos funcionales del proyecto. Cada requisito debe estar codificado con el prefijo ```RQF-``` y un valor numérico incremental.
+>  Servicios que el sistema debe proporcionar
+[RQF-001] - [El sistema permitirá al Administrador General iniciar sesión (login) al sistema]
+[RQF-002] - [El sistema permitirá al Administrador General dar de alta nuevas unidades de carga junto con su correspondiente Coordinador]
+[RQF-003] - [El sistema permitirá al Coordinador iniciar sesión (login) al sistema]
+[RQF-004] - [El sistema permitirá al Coordinador dar el alta de nuevos Data-entries para su unidad de carga]
+[RQF-005] - [El sistema permitirá a un Data-entry iniciar sesión (login) al sistema]
+[RQF-006] - [El sistema permitirá a los Data-entries ingresar nuevos pacientes]
+[RQF-007] - [El sistema permitirá a los Data-entries buscar pacientes en el sistema]
+[RQF-008] - [El sistema permitirá a los Data-entries ingresar nuevas fichas de los pacientes]
+[RQF-009] - [El sistema permitirá a los Data-entries modificar fichas ingresadas anteriormente]
+[RQF-010] - [El sistema permitirá al Administrador General la exportación del total o parte de las fichas cargadas]
+[RQF-011] - [El sistema permitirá al Coordinador la exportación de las fichas correspondientes a su unidad de carga]
+[RQF-012] - [El sistema permitirá al Administrador General cerrar sesión (logout) del sistema]
+[RQF-013] - [El sistema permitirá al Coordinador cerrar sesión (logout) del sistema]
+[RQF-014] - [El sistema permitirá al Data-entry cerrar sesión (logout) del sistema]
+[RQF-015] - [El sistema permitirá a cada usuario modificar su propia contraseña]
+[RQF-016] - [El sistema permitirá al administrador modificar la contraseña propia y del resto de los usuarios]
 
- - **[RQF-001]** - [Descripción del requisito funcional]
- - **[RQF-002]** - [Descripción del requisito funcional]
- - **[RQF-003]** - [Descripción del requisito funcional]
 
 ## 3.2. Requisitos no funcionales
-> Esta sección contiene el listado de los requisitos no funcionales del proyecto. Cada requisito debe estar codificado con el prefijo ```RQN-``` y un valor numérico incremental.
+> Restricciones que afectarán al sistema
+[RQN-001] - [Los cambios realizados en [RQF-009] quedarán reflejados junto a los Data-entries que los realizó]
+[RQN-002] - [Los datos personales de las pacientes deberán resguardarse en [RQF-010] y [RQF-010] ]
+[RQN-003] - [El sistema no debe exportar datos personales de los pacientes ingresados]
+[RQN-004] - [Los usuarios no podrán eliminarse]
 
- - **[RQN-001]** - [Descripción del requisito no funcional]
- - **[RQN-002]** - [Descripción del requisito no funcional]
- - **[RQN-003]** - [Descripción del requisito no funcional]
 
 
